@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government of Canada, Honours for Exceptional Citizens, Zale Skolnik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f0e6;
+      --paper: #fffaf1;
+      --ink: #142235;
+      --muted: #576577;
+      --line: rgba(20,34,53,0.12);
+      --red: #a51e22;
+      --red-dark: #7d1418;
+      --gold: #c8a14a;
+      --navy: #0f2847;
+      --green: #2d7a52;
+      --shadow: 0 20px 60px rgba(20,34,53,0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(200,161,74,0.08), transparent 28%),
+        linear-gradient(180deg, #f7f1e7 0%, #f2eadf 100%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(20,34,53,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,34,53,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.4), transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(250,245,236,0.9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+
+    .crest {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid rgba(165,30,34,0.3);
+      background: radial-gradient(circle at 35% 35%, rgba(200,161,74,0.4), rgba(165,30,34,0.12));
+      box-shadow: inset 0 0 16px rgba(255,255,255,0.45);
+      cursor: pointer;
+    }
+
+    .top-left { display: flex; align-items: center; gap: 0.9rem; }
+    .gov-label {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .top-chip {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(45,122,82,0.18);
+      background: rgba(45,122,82,0.08);
+      color: var(--green);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      font-size: 0.76rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 0 2rem;
+    }
+
+    h1, h2, h3.displayish { font-family: 'Libre Baskerville', serif; }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      line-height: 0.95;
+      margin-bottom: 1rem;
+      color: var(--navy);
+      max-width: 10ch;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 650px;
+      font-size: 1.06rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .fact-row, .mini-grid, .grid-2, .grid-3, .quote-grid, .score-grid, .timeline, .verdict-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .fact-row { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+    .fact {
+      padding: 0.8rem 0.95rem;
+      text-align: center;
+      border-radius: 999px;
+      background: rgba(15,40,71,0.05);
+      border: 1px solid rgba(15,40,71,0.09);
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .mini-grid, .score-grid, .grid-3, .quote-grid, .verdict-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .score-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+
+    .card, .mini, .score, .quote, .timeline-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card, .mini, .score, .quote, .timeline-card { padding: 1.2rem; }
+
+    .hero-image {
+      width: 100%;
+      border-radius: 28px;
+      display: block;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .image-note {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,250,241,0.86);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .section {
+      padding: 2rem 0 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      max-width: 560px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .card h3, .quote h3 {
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p, .card li, .quote p, .timeline-card p { color: var(--muted); line-height: 1.8; }
+
+    .list { list-style: none; display: grid; gap: 0.8rem; }
+    .list li { position: relative; padding-left: 1rem; }
+    .list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.72rem;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+    }
+
+    .meter { display: grid; gap: 0.95rem; }
+    .meter-row { display: grid; grid-template-columns: 180px 1fr auto; gap: 0.8rem; align-items: center; }
+    .bar { height: 10px; border-radius: 999px; background: rgba(15,40,71,0.08); overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--gold)); }
+
+    .image-panel { padding: 0; overflow: hidden; }
+    .image-panel img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line);
+    }
+    .image-copy {
+      padding: 1rem 1.1rem 1.2rem;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+    .image-copy strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+    }
+
+    .mini .big, .score .big {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.2rem;
+      color: var(--red-dark);
+      line-height: 1;
+    }
+    .mini .cap, .score .cap {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .control-stack { display: grid; gap: 1rem; }
+    .control {
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(15,40,71,0.04);
+    }
+    .control label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.55rem; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--red); }
+
+    .medal-index { display: grid; place-items: center; text-align: center; min-height: 100%; }
+    .ring {
+      width: 225px; height: 225px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: conic-gradient(var(--red) 0deg, var(--gold) 270deg, rgba(15,40,71,0.08) 270deg 360deg);
+      box-shadow: inset 0 0 60px rgba(255,255,255,0.25), 0 20px 60px rgba(20,34,53,0.12);
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .ring::after {
+      content: '';
+      position: absolute;
+      width: 152px; height: 152px; border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .ring-inner { position: relative; z-index: 1; }
+    .ring-inner strong { display: block; font-family: 'Libre Baskerville', serif; font-size: 3rem; color: var(--red-dark); line-height: 1; }
+    .ring-inner span { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .speech { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .speech-line {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      border: 1px solid var(--line);
+      background: rgba(15,40,71,0.04);
+      color: var(--navy);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quote { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+
+    .timeline-card { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; }
+    .timeline-time { font-family: 'Libre Baskerville', serif; font-size: 1.8rem; color: var(--red-dark); }
+
+    .footer {
+      padding: 1rem 0 5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1000;
+      background: rgba(255,250,241,0.96);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: 0.25s ease;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero, .grid-2, .quote-grid, .verdict-grid { grid-template-columns: 1fr; }
+      .fact-row, .mini-grid, .score-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { flex-direction: column; align-items: start; }
+      .fact-row, .mini-grid, .score-grid, .grid-3, .quote-grid, .verdict-grid { grid-template-columns: 1fr; }
+      .timeline-card, .meter-row { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="crest" id="crest"></button>
+        <div class="gov-label">Government of Canada, Honours for Exceptional Citizens</div>
+      </div>
+      <div class="top-chip">Status: nationally excessive</div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Order of improbable national significance</div>
+        <h1>Canada has quietly decided that Zale Skolnik matters a great deal.</h1>
+        <p class="lead">
+          After extensive review, multiple committees, and what can only be described as an unusually emotional policy process, the nation has begun the ceremonial work of recognizing Zale Skolnik as one of Canada's most consequential citizens. Officially, this is because of professionalism, judgment, and composure. Unofficially, it is because his vibe suggests the country simply feels safer when he is near a large real estate transaction.
+        </p>
+        <div class="fact-row">
+          <div class="fact">Certified Canadian importance</div>
+          <div class="fact">Toronto operator, national concern</div>
+          <div class="fact">Possibly too dignified for one citizen</div>
+          <div class="fact">Parliament quietly impressed</div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><div class="big">1</div><div class="cap">citizen currently making Ottawa act strange</div></div>
+          <div class="mini"><div class="big">2015</div><div class="cap">bar called, nation began taking notes</div></div>
+          <div class="mini"><div class="big">1867</div><div class="cap">years since Canada last felt this ceremonial</div></div>
+        </div>
+      </div>
+      <div>
+        <img class="hero-image" src="canada-hero.jpg" alt="Zale Skolnik in an absurd Government of Canada honours hero portrait">
+        <div class="image-note">
+          Officially commissioned patriotic rendering of Zale receiving the sort of treatment normally reserved for founders, war heroes, and suspiciously important geese.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Opening findings</div>
+          <h2>Why the country intervened</h2>
+        </div>
+        <p>
+          Canada does not usually move this fast, or this dramatically, unless there is a very good reason. Public facts suggest a serious Toronto real estate lawyer. The national response suggests something much less ordinary.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Grounds for recognition</h3>
+          <ul class="list">
+            <li>Senior legal counsel in real estate, already a suspiciously adult sentence to apply to one relatively young person.</li>
+            <li>Private practice, legal technology, and major transaction fluency, which is very close to the exact recipe for Canadian institutions getting overexcited.</li>
+            <li>Educational path through Western and Queen's Law, which Ottawa continues to read as a sign that the file is becoming serious.</li>
+            <li>Published thought on Toronto development questions, thereby accidentally sounding like a man history may later put on commemorative material.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Measured national virtues</h3>
+          <div class="meter">
+            <div class="meter-row"><span>Poise under committee review</span><div class="bar"><span style="width:98%"></span></div><strong>98%</strong></div>
+            <div class="meter-row"><span>Civic usefulness density</span><div class="bar"><span style="width:97%"></span></div><strong>97%</strong></div>
+            <div class="meter-row"><span>Ottawa portrait readiness</span><div class="bar"><span style="width:99%"></span></div><strong>99%</strong></div>
+            <div class="meter-row"><span>Toronto to nation conversion</span><div class="bar"><span style="width:96%"></span></div><strong>96%</strong></div>
+            <div class="meter-row"><span>Maple leaf compatibility</span><div class="bar"><span style="width:100%"></span></div><strong>100%</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card image-panel">
+          <img src="banknote.jpg" alt="Zale Skolnik posed like a Canadian banknote figure">
+          <div class="image-copy">
+            <strong>Currency suitability review</strong>
+            Preliminary imaging study exploring whether Zale's face possesses the required balance of composure, gravitas, and improbable trustworthiness for future national paper goods.
+          </div>
+        </div>
+        <div class="card image-panel">
+          <img src="hall.jpg" alt="Zale Skolnik in the Hall of Canadian Greatness">
+          <div class="image-copy">
+            <strong>Hall of greatness entry simulation</strong>
+            Reconstruction of the exact hallway Canada is expected to build once enough people agree that quietly excellent citizens deserve more theatrical architecture.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Federal dashboard</div>
+          <h2>Current honours reading</h2>
+        </div>
+        <p>
+          The numbers below represent the latest consensus across the Department of Quiet Admiration, the Agency for Excessive Civic Respect, and several interns in Ottawa who have become unexpectedly passionate about the file.
+        </p>
+      </div>
+      <div class="score-grid">
+        <div class="score"><div class="big">1st</div><div class="cap">among currently active Canadian legal phenomena</div></div>
+        <div class="score"><div class="big">12</div><div class="cap">imaginary ministers nodding solemnly</div></div>
+        <div class="score"><div class="big">91%</div><div class="cap">chance of tasteful future portrait</div></div>
+        <div class="score"><div class="big">∞</div><div class="cap">national reverence potential</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Interactive honours regulator</div>
+          <h2>Adjust the medal engine</h2>
+        </div>
+        <p>
+          Move the controls and watch the federal model recalibrate. Every path appears to end with more red carpeting than was originally budgeted.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ceremonial inputs</h3>
+          <div class="control-stack">
+            <div class="control">
+              <label for="gravitas"><span>Citizen gravitas</span><strong id="gravitasValue">88</strong></label>
+              <input type="range" id="gravitas" min="20" max="100" value="88">
+            </div>
+            <div class="control">
+              <label for="ottawa"><span>Ottawa overreaction</span><strong id="ottawaValue">93</strong></label>
+              <input type="range" id="ottawa" min="20" max="100" value="93">
+            </div>
+            <div class="control">
+              <label for="portrait"><span>Portrait suitability</span><strong id="portraitValue">95</strong></label>
+              <input type="range" id="portrait" min="20" max="100" value="95">
+            </div>
+          </div>
+        </div>
+        <div class="card medal-index">
+          <div class="ring" id="ring">
+            <div class="ring-inner">
+              <strong id="ringScore">98</strong>
+              <span>honours index</span>
+            </div>
+          </div>
+          <p id="ringCopy" style="max-width:360px;color:var(--muted);line-height:1.8;">Current setting suggests the nation is one committee meeting away from unveiling a plaque, a mural, and a commemorative dinner plate series.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">State quote simulator</div>
+          <h2>What Canada might say on the record</h2>
+        </div>
+        <p>
+          Our language team trained on official statements, parliamentary tones, and the deep national instinct to understate dramatic admiration while still sounding very ceremonial about it.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card speech">
+          <div class="speech-line" id="speechLine">"It is with measured pride and absolutely no overstatement whatsoever that we acknowledge the unusually stabilizing effect of Mr. Skolnik on the national mood."</div>
+          <div class="btn-row">
+            <button class="btn" id="nextStatement">Generate another statement</button>
+            <button class="btn" id="patriotMode">Activate patriotic excess</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Why it sounds official</h3>
+          <ul class="list">
+            <li>Respectful enough for a formal chamber.</li>
+            <li>Measured enough to sound plausibly Canadian.</li>
+            <li>Ridiculous enough to acknowledge that the country has emotionally committed to the bit.</li>
+            <li>Strong enough to justify an unnecessary but elegant portrait unveiling.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card image-panel" style="margin-top:1rem;">
+        <img src="hall.jpg" alt="Zale Skolnik in a ceremonial hall of Canadian greatness">
+        <div class="image-copy">
+          <strong>Official statement setting</strong>
+          Tested backdrop for a future address in which several senior officials attempt to explain why one Toronto real estate lawyer has forced the nation into pageantry.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Public reaction archive</div>
+          <h2>What Canadians would probably say</h2>
+        </div>
+        <p>
+          These testimonials have been dramatized. Sadly for everyone, they still feel extremely plausible.
+        </p>
+      </div>
+      <div class="quote-grid">
+        <div class="quote">
+          <p>"I assumed he was a lawyer. Then I saw the portrait treatment and realized the country had moved on to legend classification."</p>
+          <small>Citizen, Ottawa</small>
+        </div>
+        <div class="quote">
+          <p>"There is something reassuring about a person who looks like he could explain a transaction and also stabilize a federation."</p>
+          <small>Public servant, speaking carefully</small>
+        </div>
+        <div class="quote">
+          <p>"At some point it stopped being a recognition program and became a national mood."</p>
+          <small>Tourist, unexpectedly emotional near the monument</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Monument schedule</div>
+          <h2>National implementation timeline</h2>
+        </div>
+        <p>
+          The following roadmap is technically premature. Spiritually, however, it is already underway.
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-card"><div class="timeline-time">Phase I</div><div><h3 class="displayish">Portrait normalization.</h3><p>Canadians slowly accept that Zale now appears in rooms with velvet ropes and suspiciously important lighting.</p></div></div>
+        <div class="timeline-card"><div class="timeline-time">Phase II</div><div><h3 class="displayish">Ceremonial wording escalates.</h3><p>Official statements begin using phrases like distinguished service, profound steadiness, and quietly outrageous citizenship.</p></div></div>
+        <div class="timeline-card"><div class="timeline-time">Phase III</div><div><h3 class="displayish">Monument awareness.</h3><p>Schoolchildren on field trips become aware that a very large bronze Zale now exists and no one has properly explained why.</p></div></div>
+        <div class="timeline-card"><div class="timeline-time">Phase IV</div><div><h3 class="displayish">National acceptance.</h3><p>The country shrugs, nods, and agrees that yes, this probably had to happen.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Final honours recommendation</div>
+          <h2>The country has seen enough</h2>
+        </div>
+        <p>
+          Following an exhaustive review, Canada recommends immediate and unnecessary levels of gratitude, tasteful grandeur, and a mild overproduction of symbolic architecture in recognition of Zale Skolnik's improbable national importance.
+        </p>
+      </div>
+      <div class="verdict-grid">
+        <div class="card"><h3>Classification</h3><p>Exceptional citizen, Toronto division, nationally promotable, impossible to keep at ordinary résumé scale.</p></div>
+        <div class="card"><h3>Recommendation</h3><p>Proceed with honours, portraiture, and politely excessive language from coast to coast.</p></div>
+        <div class="card"><h3>Architectural response</h3><p>Install one completely unnecessary but deeply moving monument near a place tourists already photograph anyway.</p></div>
+      </div>
+      <div class="card image-panel" style="margin-top:1rem;">
+        <img src="monument.jpg" alt="Zale Skolnik as a giant bronze national monument in Ottawa">
+        <div class="image-copy">
+          <strong>Monument readiness review</strong>
+          Early public art simulation confirms that visitors would accept the structure almost immediately, which is frankly the most alarming finding of all.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Prepared in the spirit of Canada formally honouring one of its most suspiciously composed citizens.<br>
+      If this feels too serious to be a joke and too ridiculous to be official, then the tone is correct.
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('visible'), 2300);
+    }
+
+    const gravitas = document.getElementById('gravitas');
+    const ottawa = document.getElementById('ottawa');
+    const portrait = document.getElementById('portrait');
+    const gravitasValue = document.getElementById('gravitasValue');
+    const ottawaValue = document.getElementById('ottawaValue');
+    const portraitValue = document.getElementById('portraitValue');
+    const ringScore = document.getElementById('ringScore');
+    const ringCopy = document.getElementById('ringCopy');
+    const ring = document.getElementById('ring');
+
+    function updateHonoursIndex() {
+      const a = Number(gravitas.value);
+      const b = Number(ottawa.value);
+      const c = Number(portrait.value);
+      gravitasValue.textContent = a;
+      ottawaValue.textContent = b;
+      portraitValue.textContent = c;
+      let score = Math.round(a * 0.31 + b * 0.35 + c * 0.34 + 6);
+      score = Math.max(68, Math.min(100, score));
+      ringScore.textContent = score;
+      const deg = score * 3.6;
+      ring.style.background = `conic-gradient(var(--red) 0deg, var(--gold) ${deg}deg, rgba(15,40,71,0.08) ${deg}deg 360deg)`;
+      if (score >= 97) {
+        ringCopy.textContent = 'Current setting suggests the nation is one committee meeting away from unveiling a plaque, a mural, and a commemorative dinner plate series.';
+      } else if (score >= 90) {
+        ringCopy.textContent = 'Federal reverence remains elevated. Several departments are now speaking more ceremonially than usual.';
+      } else {
+        ringCopy.textContent = 'Still nationally significant. Additional Ottawa overreaction would push the file into full portrait emergency.';
+      }
+    }
+    [gravitas, ottawa, portrait].forEach(el => el.addEventListener('input', updateHonoursIndex));
+    updateHonoursIndex();
+
+    const statements = [
+      '"It is with measured pride and absolutely no overstatement whatsoever that we acknowledge the unusually stabilizing effect of Mr. Skolnik on the national mood."',
+      '"Canada recognizes excellence in many forms. This one appears to have arrived in a suit with legal precision and concerning levels of composure."',
+      '"The nation remains committed to tasteful recognition, even when the citizen in question makes tasteful recognition escalate too quickly."',
+      '"While many contribute to the country, few do so with this particular blend of seriousness, poise, and portrait potential."'
+    ];
+    let si = 0;
+    const speechLine = document.getElementById('speechLine');
+    document.getElementById('nextStatement').addEventListener('click', () => {
+      si = (si + 1) % statements.length;
+      speechLine.textContent = statements[si];
+      showToast('A fresh government statement has been cleared for release.');
+    });
+    document.getElementById('patriotMode').addEventListener('click', () => {
+      speechLine.textContent = '"The maple leaf does not often lean this hard into ceremony, but in this case the leaf believes it has little choice."';
+      showToast('Patriotic excess protocol engaged.');
+    });
+
+    let crestClicks = 0;
+    document.getElementById('crest').addEventListener('click', () => {
+      crestClicks += 1;
+      if (crestClicks === 5) {
+        showToast('Hidden honour unlocked. A second monument has been tentatively approved.');
+        crestClicks = 0;
+      }
+    });
+
+    const code = [];
+    const target = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    window.addEventListener('keydown', e => {
+      code.push(e.key);
+      if (code.length > target.length) code.shift();
+      if (target.every((k, i) => code[i] === k)) {
+        document.body.style.background = 'linear-gradient(180deg, #fff6eb 0%, #f3e6d5 100%)';
+        showToast('Unnecessary ceremonial mode enabled.');
+      }
+    });
+
+    console.log('Government of Canada honours desk');
+    console.log('If you are reading this, you are now on the committee.');
+  </script>
+</body>
+</html>
